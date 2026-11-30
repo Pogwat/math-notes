@@ -57,20 +57,76 @@ $
          ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]
        ]
      ], n "sums") \
-     sum_(b=0)^(n)[B_(n,b)(x-b)^r] =  
+     sum_(b=0)^(n)[B_(n,b)(x+(n-b))^r] =  
      overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
        sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
          ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]
        ]
      ], n "sums") \
-     "since at r=0, the sum dosent even run, the upper bound can be brought down by 1" \
+$
+$
+     
+     "the expansion follows a double at end pyramid" \
+     (x+(n))^r   = (x+0)^(b_n) + (x+0)^(b_(n-1)) + (x+1)^(b_(n-2)) + ... + (x+(n-1))^(r) \
+     (x+(n-1))^r = (x+0)^(b_(n-1)) + (x+0)^(b_(n-2)) + (x+1)^(b_(n-3)) + ... + (x+(n-2))^(r) \
+     (x+(n-2))^r = (x+0)^(b_(n-2)) + (x+0)^(b_(n-3)) + (x+1)^(b_(n-4)) + ... + (x+(n-3))^(r) \
+     ...
+     (x+(1))^r = (x)^(b_0) + x^r \
+     (x+(0))^r = (x+(n-n))^r \
 
-     sum_(b=0)^(n-1)[B_(n,b)(x-b)^r] =  
+     "setup equations" \
+     B_(n,0)(x+0)^(b_n) = (x+0)^(b_n) \
+     B_(n,0)(x+0)^(b_(n-1)) + B_(n,1)(x+0)^(b_(n-1))  = 0 \
+     B_(n,0)(x+1)^(b_(n-2)) + B_(n,1)(x+0)^(b_(n-2)) + B_(n,2)(x+0)^(b_(n-2)) = 0 \
+
+     "the double end of the pyramid makes setting up equations hard, i will factor out the double end and reuse my B_(n,i) to destructure it" \
+
+     (x+n)^r = overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
+       sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
+         ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]+(x+0)^(b_(n-1))
+       ]+(x+(n-2))^(b_0)
+     ]+(x+(n-1))^(r), n "sums") \
+
+
+     
+     (x+n)^r =  \
      overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
        sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
          ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]
        ]
-     ], n "sums") \
+     ], n "sums")
+     +  \
+     overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
+       sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
+         ... sum_(b_(n-1)=0)^(b_(n-2)-1)[binom(b_(n-2),b_(n-1))(x+0)^(b_(n-1))]
+       ]
+     ], n-1 "sums") 
+     + ... +\
+     overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)(x+(n-2))^(b_0)], 1 "sums") 
+     + \
+     (x+(n-1))^(r)
+
+     "we can use the last term in the sum to strip of layers, each strip will generate overlap terms"
+
+     "
+     subtract the overlap coefficents for last term
+     decrease n in (x+n)^r
+     subtract overlap coefficents for the last term of this new n expression
+     decrease n in (x+n)^r
+     subtract overlap coefficents for the last term of this new n expression
+     ....
+     eventually there will on be 1 last term not 2 at n=0, 
+    subtract overlap coefficents for the last term of this new n expression
+      done
+     "
+
+     
+     
+
+     
+     
+     
+     
 
      
      
