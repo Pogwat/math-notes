@@ -81,34 +81,35 @@ $
 
      "the double end of the pyramid makes setting up equations hard, i will factor out the double end and reuse my B_(n,i) to destructure it" \
 
-     (x+n)^r = overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
-       sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
-         ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]+(x+0)^(b_(n-1))
-       ]+(x+(n-2))^(b_0)
-     ]+(x+(n-1))^(r), n "sums") \
+     (x+n)^r = overbrace(sum_(b_1=0)^(r-1)[binom(r,b_1)  
+            sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)
+              ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]+(x+0)^(b_(n-1))
+            ]+(x+(n-2))^(b_1)
+          ]+(x+(n-1))^(r), n "sums") \
+
 
 
      
-     (x+n)^r =  \
-     overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
-       sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
+     (x+n)^r = \
+     overbrace(sum_(b_1=0)^(r-1)[binom(r,b_1)  
+       sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)
          ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+0)^(b_n)]
        ]
      ], n "sums")
-     +  \
-     overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)  
-       sum_(b_1=0)^(b_0-1)[binom(b_0,b_1)
+     + \
+     overbrace(sum_(b_1=0)^(r-1)[binom(r,b_1)  
+       sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)
          ... sum_(b_(n-1)=0)^(b_(n-2)-1)[binom(b_(n-2),b_(n-1))(x+0)^(b_(n-1))]
        ]
      ], n-1 "sums") 
-     + ... +\
-     overbrace(sum_(b_0=0)^(r-1)[binom(r,b_0)(x+(n-2))^(b_0)], 1 "sums") 
+     + ... + \
+     overbrace(sum_(b_1=0)^(r-1)[binom(r,b_1)(x+(n-2))^(b_1)], 1 "sums") 
      + \
      (x+(n-1))^(r)
 
-     "we can use the last term in the sum to strip of layers, each strip will generate overlap terms"
 
-     "
+$
+     we can use the last term in the sum to strip off layers, each strip will generate overlap terms.
      subtract the overlap coefficents for last term
      decrease n in (x+n)^r
      subtract overlap coefficents for the last term of this new n expression
@@ -117,20 +118,4 @@ $
      ....
      eventually there will on be 1 last term not 2 at n=0, 
     subtract overlap coefficents for the last term of this new n expression
-      done
-     "
-
-     
-     
-
-     
-     
-     
-     
-
-     
-     
-     
-     
-     
-$
+    done
