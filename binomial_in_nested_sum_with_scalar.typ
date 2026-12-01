@@ -3,13 +3,13 @@ $
   "let" G_(a,n,x) = overbrace(sum_(b_1=0)^(a-1)[binom(a,b_1)sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)...sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)x^(b_n)]]],n "sums") \
 
      (x+a)^r = sum_(b_1=0)^(r)[binom(r,b_1)x^(b_1) a^(r-b_1)] \
-     (x+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)x^(b_1)] - x^r  \
-     ((x'+1)+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)(x'+1)^(b_1)] - (x'+1)^r  \
-     ((x'+1)+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)(x')^(b_2)] - (x')^(b_2)] - (x'+1)^r \
+     (x+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)x^(b_1)] + x^r  \
+     ((x'+1)+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)(x'+1)^(b_1)] + (x'+1)^r  \
+     ((x'+1)+1)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)(x')^(b_2)] + (x')^(b_2)] + (x'+1)^r \
      (x+n)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)(x+(n-1))^(b_1)]+(x+(n-1))^(r) \
      (x+n)^r = sum_(b_1=0)^(r-1)[binom(r,b_1)  
-       sum_(b_2=0)^(b_1-1)[binom(r,b_2)(x+(n-2))^(b_2)]+(x+(n-2))^(b_1)
-     ]+(x+(n-1))^(r) \
+       (sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)(x+(n-2))^(b_2)] + (x+(n-2))^(b_1))
+     ] + (x+(n-1))^(r) \
      (x+n)^r = overbrace(sum_(b_1=0)^(r-1)[binom(r,b_1)  
        sum_(b_2=0)^(b_1-1)[binom(b_1,b_2)
          ... sum_(b_n=0)^(b_(n-1)-1)[binom(b_(n-1),b_n)(x+(n-n))^(b_n)]+(x+(n-n))^(b_(n-1))
@@ -40,8 +40,26 @@ $
      (x+(n-1))^(r) \
 
      (x+n)^r = G_(r,n,x) + G_(r,n-1,x) + G_(r,n-2,x+1) + ... + G_(r,1,x+(n-2)) + (x+(n-1))^r \
-     (x+n)^r = sum_(b=1)^(n-1)[G_(r,b,(x+(n-(b+1))))] + (x+(n-1))^r + G_(r,n,x) 
+     (x+n)^r = sum_(b=1)^(n-1)[G_(r,b,(x+(n-(b+1))))] + (x+(n-1))^r + G_(r,n,x) \
+
+     ((x-n)+n)^r = x^r =  sum_(b=1)^(n-1)[G_(r,b,((x-n)+(n-(b+1))))] + ((x-n)+(n-1))^r + G_(r,n,(x-n)) \
+     x^r =  sum_(b=1)^(n-1)[G_(r,b,((x-(b+1))))] + ((x-1))^r + G_(r,n,(x-n)) \
+
+     G_(r,n,(x-n)) =  -sum_(b=1)^(n-1)[G_(r,b,((x-(b+1))))] - ((x-1))^r +x^r   \
+
 $
+
+$
+     "you can stop at any layer" \
+     G_(r,n,x) =  G_(r,n-1,x+1) \
+     "rule" G_(r,n,x) = G_(r,a,b) "where" a+b = n+x 
+     
+$
+
+     
+
+     
+
 
 
 $
