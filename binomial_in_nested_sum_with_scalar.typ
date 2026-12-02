@@ -62,10 +62,20 @@ $
        (x+n)^r - (x+(n-1))^r = sum_(b=1)^(n-2)[G_(r,b,(x+(n-(b+1))))]  + G_(r,n-1,x) + G_(r,n,x) = sum_(b=1)^(n-2)[G_(r,b,(x+(n-(b+1))))]  + G_(r,n-1,x+1) \
       (x+n)^r - (x+(n-1))^r -sum_(b=1)^(n-2)[G_(r,b,(x+(n-(b+1))))] = G_(r,n-1,x) + G_(r,n,x) =  G_(r,n-1,x+1) \
       (x+n)^r - (x+(n-1))^r -sum_(b=1)^(n-2)[G_(r,b,(x+(n-(b+1))))] - G_(r,n-1,x) = G_(r,n,x) =  G_(r,n-1,x+1) -  G_(r,n-1,x)\
-
+      "this is a similar recurrence to pascals identity" \
       G_(r,n,x) =  G_(r,n-1,x+1) -  G_(r,n-1,x)\
-    
-     
+$
+
+$
+  "if we solve the relation we can solve for" G_(r,n,x) \
+  "goal" f(a,b) "in terms of" f(0,0) \
+  f(a,b) = f(a-1,b+1) - f(a-1,b) 
+  "recursviley expad rhs" \
+  f(a,b) = f(a-1,b+1) - [f((a-1)-1,b+1) - f((a-1)-1,b) ] \
+  f(a,b) = f(a-1,b+1) - [f(a-2,b+1) - f(a-2,b) ] \
+  f(a,b) = f(a-1,b+1) - [f(a-2,b+1) - [f(a-3,b+1) - f(a-3,b) ] ] \
+ \
+  f(a,b) = sum_(m=0)^(a-1)[(-1)^((a-1)-m) f(m,b+1) ] + (-1)^((a-1)-m) f(a-a,b)
 $
 
      
