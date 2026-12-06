@@ -1,9 +1,9 @@
 #set align(center)
 suppose you want to count the ways to partition a set into subsets
 
-parition a into b, min c
+partition a into b, min c
 
-let $p(a,b,c)$ = ways to partitions a elements into b susbests with a minimum of c elements per subset.
+let $p(a,b,c)$ = ways to partitions a elements into b subsets with a minimum of c elements per subset.
 
 $
   "let" B_1,B_2,...B_b "be our subsets"
@@ -125,6 +125,8 @@ $
   ],b-1 "sums")
 $
 
+at b=1, the sums dont run, and there is only 1 possible way to parition a element, min c into 1 set, that is the same set that is being paritioned, so you can add a algebraic switch that produces 1 at b=1 and 0 otherwise. binom(0,b-1), 0^(b-1) all work. now the identity is a perfect match for binom_hockey_recurssion.
+
 binom_hockey_recurssion 
 $
    "for all" n in ZZ_>=0 \
@@ -132,6 +134,7 @@ $
      sum_(c=0)^(b-1)[...sum_(n_n=0)^(n_(n-1)-1)[1] ...] ],n "sums") + binom(0,n) \
  $
 
+ 
  $
    p_(a,b,c) = binom(a-b c+(b-2)+1,b-1) = binom(a-b c+b-1,b-1)
  $
