@@ -18,40 +18,24 @@ $
   x^r =sum_(b=0)^(r-1)[binom(r,b)sum_(c=0)^(x-1)[ c^b]] +0^r \
   x^r =sum_(b=0)^(r-1)[binom(r,b)P_(x-1,b)] +0^r\
 $
-x^r has a max P of P_(x-1,r-1), therfore x^r and x^r-1 will have a overlaping term P_(x-1,r-2) which no other x^b can have, this exclusivity applys to all lower degree's r's therfore each lower degree can be used to remove P's from a higher degree.
 
-any x^r has a sum of P's though not just the P_(x-1,r-1) whcih we are try to isolate, so by using a x^r-1 to isolate the P_(x-1,r-1) we introduce lower P term overlap which the next lower degree x^r-2 will have to account from when stripping a P. 
+x^r has a max power term of $P_(x-1,r-1)$, $x^(r-1)$ max: $P_(x-1,r-2)$, $x^(r-(r-1))$ max: $P_(x-1,r-(r-1)-1)$, $x^(0)$ max: N/A sum dosent run $0-1=-1$.
 
-if we islate the last p and scale the lwoer degree terms by the inverse of the scaled coefficents we can remove P's from a higher degree.
-
-Lets call these coefficent $K_(r,b)$
-
-at r=0 the sum dosent run and contributes no P terms
+if you go down by one degree, all the higher degrees poewr terms overlap excpet the last one, the second to last term of the lower degree can be used to remove the 2nd to last power term in the higher degree. Repeat this process for all lower powers and account for overlap and the goal will be reached.
 $
-  sum_(b=0)^(r-1)[K_(r,b)x^(r-b)] = P_(x-1,r-1) \
-
-  x^r =sum_(b=0)^(r-1)[binom(r,b)P_(x-1,b)] +0^r\
-
-  K_(r,0)x^r + K_(r,1)x^(r-1) + ... + K_(r,r-1)x^1 = \
-  K_(r,0)sum_(b=0)^(r-1)[binom(r,b)P_(x-1,b)] +
-  K_(r,1)sum_(b=0)^(r-2)[binom(r-1,b)P_(x-1,b)]
-  + ... +
-  K_(r,r-1)sum_(b=0)^(0)[binom(1,b)P_(x-1,b)] = P_(x-1,r-1) \
-
-  =sum_(b=0)^(r-1)[K_(r,b)binom(r-b,0)]P_(x-1,0) + sum_(b=0)^(r-2)[K_(r,b)binom(r-b,1)]P_(x-1,1) +...+ sum_(b=0)^(r-r)[K_(r,b)binom(r-b,r-1)]P_(x-1,r-1) \
-
-  P_(x-1,r-1)= sum_(b=1)^(r)[sum_(c=0)^(r-b)[K_(r,c)binom(r-c,b)]P_(x-1,b-1)]\
-  P_(x-1,r-1)= sum_(b=0)^(r-1)[sum_(c=0)^(r-(b+1))[K_(r,c)binom(r-c,(b+1))]P_(x-1,b)] \
-  sum_(b=0)^(r-1)[f(r-(b+1))] = sum_(b=0)^(r-1)[f(b)] \
-  P_(x-1,r-1)= sum_(b=0)^(r-1)[sum_(c=0)^(b)[K_(r,c)binom(r-c,(b+1))]P_(x-1,b)] \
-   P_(x-1,r-1)= sum_(b=0)^(r-1)[sum_(c=0)^(b)[K_(r,c)binom(r-c,(b+1))]P_(x-1,b)] \
+  x^r =sum_(b=0)^(r-1)[binom(r,b)P_(x-1,b)] +0^r, x^(r-1) =sum_(b=0)^(r-2)[binom(r-1,b)P_(x-1,b)] +0^(r-1),  x^(r-(r-1)) =sum_(b=0)^(r-(r-1)-1)[binom(r-(r-1),b)P_(x-1,b)] +0^(r-(r-1)), x^0 = 0^0\
+  sum_(b=1)^(r)[x^b]= 
+  [overbrace(binom(r,r-1)P_(x-1,r-1),x^r)]+ [overbrace(binom(r,r-2)P_(x-1,r-2),x^r)+overbrace(binom(r-1,r-2)P_(x-1,r-2),x^(r-1))]+ ...+ [overbrace(binom(r,0)P_(x-1,0),x^r)+overbrace(binom(r-1,0)P_(x-1,0),x^(r-1))+...+overbrace(binom(1,0)P_(x-1,0),x^1)] \
+  "let" sum_(b=1)^(r)[K_(r,r-b)x^b]= P_(x-1,r-1)\
+  sum_(b=1)^(r)[K_(r,r-b)x^b]= 
+  [overbrace(K_(r,0)binom(r,r-1)P_(x-1,r-1),x^r)]
+  + \ [overbrace(K_(r,0)binom(r,r-2)P_(x-1,r-2),x^r)+overbrace(K_(r,1)binom(r-1,r-2)P_(x-1,r-2),x^(r-1))]
+  + ...+\ [overbrace(K_(r,0)binom(r,0)P_(x-1,0),x^r)+overbrace(K_(r,1)binom(r-1,0)P_(x-1,0),x^(r-1))+...+overbrace(K_(r,r-1)binom(1,0)P_(x-1,0),x^1)] \
+  "to isolate P_(x-1,r-1) all lower p's must be removed by the K's" \
+  [overbrace(K_(r,0)binom(r,r-1),x^r)]P_(x-1,r-1) = P_(x-1,r-1)
+   \ [overbrace(K_(r,0)binom(r,r-2),x^r)+overbrace(K_(r,1)binom(r-1,r-2),x^(r-1))]P_(x-1,r-2) = 0
+  \ ...\ [overbrace(K_(r,0)binom(r,0),x^r)+overbrace(K_(r,1)binom(r-1,0),x^(r-1))+...+overbrace(K_(r,r-1)binom(1,0),x^1)]P_(x-1,0) =0 \
   
- 
-  
-
-
+  sum_(a=1)^(r-1)sum_(b=a)^(r)[K_(r,r-b)binom(b,a-1)] = 0, sum_(b=r)^(r)[K_(r,r-b)binom(b,r-1)] = 1
 $
-
-
-
 
