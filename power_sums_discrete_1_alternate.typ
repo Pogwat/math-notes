@@ -44,12 +44,31 @@ $
   sum_(b=a+1)^(r)[K_(r,r-b)binom(b,a-1)]+K_(r,r-a)binom(a,a-1) = 0 \
   -1 sum_(b=a+1)^(r)[K_(r,r-b)binom(b,a-1)]binom(a,a-1)^(-1) = K_(r,r-a) \
 $
-$  "let" a=r-c \
+$  
+  "let" a=r-c \
   forall c | c in ZZ^+ | c>=1 |c<=(r-1) \
   -1 sum_(b=(r-c)+1)^(r)[K_(r,r-b)binom(b,(r-c)-1)]binom((r-c),(r-c)-1)^(-1) = K_(r,c) \
+  -(r-c)^(-1) sum_(b=(r-c)+1)^(r)[K_(r,r-b)binom(b,(r-c)-1)] = K_(r,c) \
   "also" \ 
   sum_(b=r)^(r)[K_(r,r-b)binom(b,r-1)] = 1 =>
   K_(r,0)= binom(r,r-1)^(-1)
+$
+Simplify the sum
+$
+  b in ZZ^+ : m =sum_(c=a-b)^(a)[f(a-c)f(c,a-b)] = \
+  m = sum_(c=0)^(a-(a-b))[f(a-(c+(a-b)))f((c+(a-b)),a-b)] = \
+  m = sum_(c=0)^(b)[f(b-c)f((c+a-b),a-b)] = \
+  m = sum_(c=0)^(b)[f(c)f(a-c,a-b)] \
+$
+
+$
+-(r-c)^(-1) sum_(b=0)^(r-(r-c+1))[K_(r,r-(b+(r-c+1)))binom((b+(r-c+1)),(r-c)-1)] = K_(r,c) \
+-(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,r-(b+(r-c+1)))binom((b+(r-c+1)),(r-c)-1)] = K_(r,c) \
+"reverse the sum" \
+-(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,r-(b+r))binom((b+r),(r-c)-1)] = K_(r,c) \
+-(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,b)binom((b+r),(r-c)-1)] = K_(r,c) \
+   
+
 $
 
 
