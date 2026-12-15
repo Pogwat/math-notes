@@ -36,6 +36,16 @@ $
    \ [overbrace(K_(r,0)binom(r,r-2),x^r)+overbrace(K_(r,1)binom(r-1,r-2),x^(r-1))]P_(x-1,r-2) = 0
   \ ...\ [overbrace(K_(r,0)binom(r,0),x^r)+overbrace(K_(r,1)binom(r-1,0),x^(r-1))+...+overbrace(K_(r,r-1)binom(1,0),x^1)]P_(x-1,0) =0 \
   
-  sum_(a=1)^(r-1)sum_(b=a)^(r)[K_(r,r-b)binom(b,a-1)] = 0, sum_(b=r)^(r)[K_(r,r-b)binom(b,r-1)] = 1
+  forall (r-1)>=a>=1 | a in ZZ^+ \
+  sum_(b=a)^(r)[K_(r,r-b)binom(b,a-1)] = 0, sum_(b=r)^(r)[K_(r,r-b)binom(b,r-1)] = 1 \
+  sum_(b=a+1)^(r)[K_(r,r-b)binom(b,a-1)]+K_(r,r-a)binom(a,a-1) = 0 \
+  -1 sum_(b=a+1)^(r)[K_(r,r-b)binom(b,a-1)]binom(a,a-1)^(-1) = K_(r,r-a) \
+  "let" a=r-c \
+  -1 sum_(b=(r-c)+1)^(r)[K_(r,r-b)binom(b,(r-c)-1)]binom((r-c),(r-c)-1)^(-1) = K_(r,c)
+  
+
+
+
+  
 $
 
