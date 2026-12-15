@@ -64,10 +64,10 @@ $
 $
 -(r-c)^(-1) sum_(b=0)^(r-(r-c+1))[K_(r,r-(b+(r-c+1)))binom((b+(r-c+1)),(r-c)-1)] = K_(r,c) \
 -(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,r-(b+(r-c+1)))binom((b+(r-c+1)),(r-c)-1)] = K_(r,c) \
-"reverse the sum" \
--(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,r-(b+r))binom((b+r),(r-c)-1)] = K_(r,c) \
--(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,b)binom((b+r),(r-c)-1)] = K_(r,c) \
-   
+-(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,(c-1)-b)binom(b-(c-1)+r,(r-c)-1)] = K_(r,c) =\
+"reverse" \
+-(r-c)^(-1) sum_(b=0)^(c-1)[K_(r,b)binom((r-b),(r-c)-1)] = K_(r,c)
+ 
 
 $
 
