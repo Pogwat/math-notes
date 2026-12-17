@@ -22,7 +22,7 @@ $
 the beauty of this identity is that a recursive sum of the lower terms in pasclas triangle eaquls the rows degree. If we let $a$ be 1 we get a discrete sum, if we let $a$ be a infintesimal we get a continous sum. This is the basis for powers sums in discrete and continous calculus.
 
 Discrete power sum: $ sum_(b=0)^(a)[b^r] $
-Continous power sum: $ sum_(b=theta)^(a/theta)[b^r theta ] "where" theta approx 0^+ $
+Continous power sum: $ sum_(b=theta)^(a/theta)[(b theta)^r theta ] "where" theta approx 0^+ $
 
 == Continous ($a approx 0^+$)
 $
