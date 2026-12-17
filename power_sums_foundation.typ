@@ -55,7 +55,7 @@ the sum's inner term goes from $x-0 theta = x$ to $x-(x/theta) theta = 0$ ($(x/t
 it's inner term can be reversed, it goes from 0 to x ($0..= (x/theta)theta$)
 
 $
-  (x^(r+1)-0^(r+1))binom(r+1,r)^(-1) + x^(r) theta^(1) = sum_(b_1=0)^(x/theta)[(b_1)^(r) theta^(1)]\
+  (x^(r+1)-0^(r+1))binom(r+1,r)^(-1) + x^(r) theta^(1) = sum_(b_1=0)^(x/theta)[(b_1 theta )^(r) theta^(1)]\
 
-  "this is our continous sum aka": integral_(0)^(x)x^r dif x 
+     (x^(r+1)-0^(r+1))binom(r+1,r)^(-1) + x^(r) theta^(1) = sum_(b_1=0)^(x/theta)[(b_1 theta )^(r) theta^(1)] = integral_(0)^(x) t^r dif t\
 $
