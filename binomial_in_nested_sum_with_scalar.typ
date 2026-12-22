@@ -56,14 +56,27 @@ $
   
 
   f_(n,x_1) = sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)f_(b_2,x_1+2)] + (-1)^(b_1)f_(0,x_1+1)]] + (-1)^(n)f_(0,x_1) \
-  
+$
+expanding n times forces the inner most sum to have a max possible upper bound of n-n, this is a result of the falling upper bounds.
+$
   f_(n,x_1) = sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...\ [sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1-b_n)f_(b_n,x_1+n)] + (-1)^(b_(n-1))f_(0,x_1+(n-1))]\ ]] + (-1)^(b_1)f_(0,x_1+1)]] + (-1)^(n)f_(0,x_1) \
 
   f_(n,x_1) =  (-1)^(n)f_(0,x_1) \
   + sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[(-1)^(b_1)]]f_(0,x_1+1) + ...  \
   + 
-  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[... (-1)^(b_(n-1)) ]] ]f_(0,x_1+(n-1))  \
+  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[... sum_(b_(n-1)=0)^(b_(n-2)-1)[ (-1)^(b_(n-2)-1-b_(n-1))[(-1)^(b_(n-1))] ]] ]f_(0,x_1+(n-1))  \
   +
   sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...[sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1-b_n)]] ]] ]]f_(b_n,x_1+n) \
+$
+b_(n-1)-1 is 0, so b_n..=b_(n-1) runs only once at b_n=0, so subtracting b_n does nothing its zero, it can be removed
+$
+  f_(n,x_1) =  (-1)^(n)f_(0,x_1) \
+  + sum_(b_1=0)^(n-1)[(-1)^(n-1)]f_(0,x_1+1) + ...  \
+  + 
+  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[... sum_(b_(n-1)=0)^(b_(n-2)-1)[ (-1)^(b_(n-2)-1) ]] ]f_(0,x_1+(n-1))  \
+  +
+  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...[sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1)]] ]] ]]f_(b_n,x_1+n) \
+
+
 $
 i recall the expanded form of pascals identity is nested falling sums
