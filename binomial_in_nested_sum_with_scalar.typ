@@ -73,10 +73,23 @@ $
   f_(n,x_1) =  (-1)^(n)f_(0,x_1) \
   + sum_(b_1=0)^(n-1)[(-1)^(n-1)]f_(0,x_1+1) + ...  \
   + 
-  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[... sum_(b_(n-1)=0)^(b_(n-2)-1)[ (-1)^(b_(n-2)-1) ]] ]f_(0,x_1+(n-1))  \
+  overbrace( sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[... sum_(b_(n-1)=0)^(b_(n-2)-1)[ (-1)^(b_(n-2)-1) ]] ]]],n-1 "sums")f_(0,x_1+(n-1))  \
   +
-  sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...[sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1)]] ]] ]]f_(b_n,x_1+n) \
+  overbrace(sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...[sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1)]] ]] ]],n "sums")f_(b_n,x_1+n) \
+$
+
+
+i recall the expanded form of pascals identity is nested falling sums
+$
+  overbrace(sum_(b_1=0)^(a-1)[sum_(b_2=0)^(b_1-1)[...sum_(b_n=0)^(b_(n-1)-1)[1]]],n "sums") + binom(0,n) = binom(a,n)
+$
+
+
+this sum is really just a nested failing sum of 1 with a +- sign attached, if i can figure out the sign i can turn it into a binomial 
 
 
 $
-i recall the expanded form of pascals identity is nested falling sums
+  "let" B_(n) = overbrace(sum_(b_1=0)^(n-1)[(-1)^(n-1-b_1)[sum_(b_2=0)^(b_1 -1)[(-1)^(b_1-1-b_2)[...[sum_(b_n=0)^(b_(n-1)-1)[(-1)^(b_(n-1)-1)]] ]] ]],n "sums") \
+  B_(n) = overbrace(sum_(b_1=0)^(n-1)[sum_(b_2=0)^(b_1 -1)[...sum_(b_n=0)^(b_(n-1)-1)[(-1)^((b_(n-1)-1) + ... + (b_1-1-b_2) + (n-1-b_1) )]] ],n "sums")
+$
+
